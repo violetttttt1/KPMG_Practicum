@@ -1,0 +1,11 @@
+{
+  "RAG_CHROMA_DIR": "",
+  "HF_HOME": "",
+  "MSFT_FACT_DB_PATH": "",
+  "NEO4J_URI": "",
+  "NEO4J_USERNAME": "",
+  "NEO4J_PASSWORD": "",
+  "NEO4J_DATABASE": "",
+  "KPMG_FULL_LEDGER_PATH": "",
+  "APPROVED_USD_CAP": ""
+}

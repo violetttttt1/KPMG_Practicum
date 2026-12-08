@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.private.json
+*.log
+*.jsonl
+*.db
+*.duckdb
+*.sqlite*
+*.pkl
+*.zip

@@ -1,12 +1,6 @@
 # KPMG Practicum Financial Explorer
 
-The live Financial Explorer, Agent API, RAG and GraphRAG runtime source are included. Start with the offline smoke mode to verify the UI and API. Use retrieval-only or Full mode once the data owners grant access.
-
-## 快速开始 · macOS / Windows
-
-1. macOS 使用终端。Windows 使用 WSL 2 Ubuntu，在 Linux 家目录中解压或克隆项目，并在 WSL 终端执行下列命令。Full 模式的账本使用 POSIX 文件锁。
-2. 安装 Python 3.14（本次验证使用 3.14.7），在本目录运行以下命令。首次安装依赖需要访问获准使用的 Python 包源。
-3. 访问 [Explorer](http://127.0.0.1:8793/explorer)。Smoke 模式用原有的样例检索器检查界面与 API。样例结果不代表真实财报。用 Ctrl+C 停止服务。
+This conditional demo release includes Financial Explorer and the source code for the Agent API, RAG, and GraphRAG runtimes. Start in offline Smoke mode to verify the interface and API. Switch to Retrieval-only after the data owners grant access. Full mode also requires individual approval for model access and spending.
 
 ## Quick start · macOS / Windows
 
@@ -23,15 +17,13 @@ python launch.py smoke --check
 python launch.py smoke
 ```
 
-For a fixture result, ask “What was Microsoft's revenue in fiscal Q3 2026?” / 样例查询可试这道微软营收题。
+To verify the fixture response, ask “What was Microsoft’s revenue in fiscal Q3 2026?”
 
 Use [Health](http://127.0.0.1:8793/health) to check startup. If 8793 is occupied, pass `--port 8794` and use that port in the browser. Ports 8791 and 8778 are reserved for the existing demos. The requirements pin the observed direct runtime versions. The installer resolves transitive dependencies for the local OS and architecture. Availability of matching binary wheels and WSL startup have yet to be verified.
 
-## 真实检索 · Retrieval only
+## Retrieval-only mode
 
-向 RAG、GraphRAG 和数据团队的资源负责人申请以下资源。使用他们授权的私有交付渠道，并要求确认版本和校验值。收到材料后，复制配置模板到项目外的私有目录，填上资源路径。检索模式关闭两个模型阶段，只提供证据。若暂未获得资源，仍可运行 Smoke 模式。
-
-Ask the RAG, GraphRAG and data owners to grant individual access and supply these resources through their approved private channels. Ask them to confirm versions and checksums. No shared download or credential link has been confirmed. Copy `demo.config.example.json` into a private directory outside the checkout. Paths are relative to the configuration file, or may be absolute.
+Request individual access and the resources below from the RAG, GraphRAG, and Data teams through their approved private channels. Confirm the versions and checksums with the resource owners. A shared download or credential link has not been verified. Copy `demo.config.example.json` into a private directory outside the checkout. Paths are relative to the configuration file, or may be absolute.
 
 | Settings | Ask the owner for |
 | --- | --- |
@@ -47,11 +39,9 @@ python launch.py retrieval --config "$HOME/.kpmg/demo.private.json" --check
 python launch.py retrieval --config "$HOME/.kpmg/demo.private.json"
 ```
 
-The setup check validates imports and local paths/metadata. The subsequent launch uses the approved data and graph. Both model stages are disabled in retrieval mode. Private retrieval traces stay beside your working index in `private-rag-logs`.
+The setup check validates dependencies, local paths, and index metadata. It does not verify live Neo4j connectivity or access rights. The subsequent launch uses the approved data and graph. Both model stages are disabled in retrieval mode. Private retrieval traces stay beside your working index in `private-rag-logs`.
 
-## Full mode · 获批后启用生成
-
-Full 模式需另行向项目负责人申请个人模型凭据和额度。将个人批准额度填入 `APPROVED_USD_CAP`（此发布包最多 0.10 美元），并将 `KPMG_FULL_LEDGER_PATH` 指向自己的私有持久账本。重启必须继续使用同一个账本。如已产生费用，沿用已有账本或向负责人取得核对后的账本，再启动。
+## Full mode
 
 Obtain individual approval for the project credential and budget before using Full mode. Set `APPROVED_USD_CAP` to your allocated USD amount, up to **USD 0.10 per user** for this package. Reuse your persistent personal ledger across restarts. Keep the ledger and usage files private and outside the checkout. If any spend is already accounted for, reuse the existing ledger or obtain a reconciled ledger from the project owner. The owner allocates budgets against the aggregate project ceiling. The local monetary guard uses the pinned meter's estimates and reserves spend before each request. The original 20-call per-process guard also applies.
 
@@ -70,7 +60,7 @@ python launch.py full --config "$HOME/.kpmg/demo.private.json" --authorized
 
 Full mode uses the pinned US model endpoint and `gpt-5-mini` for query understanding and answer generation. Every submission can incur charges. The frozen numerical and citation validation still controls whether an answer can be shown. Switch back to the retrieval command for evidence-only use.
 
-## 演示问题 · Demo questions
+## Demo questions
 
 | Preset | What to look for with approved data |
 | --- | --- |
@@ -85,7 +75,7 @@ Full mode uses the pinned US model endpoint and `gpt-5-mini` for query understan
 - GraphRAG `2393729c30056454d39bea7ebe4e07bfc43a7186`. [GraphRAG source](https://github.com/ZiyiClaudiaWang/KPMG-GraphRAG/tree/2393729c30056454d39bea7ebe4e07bfc43a7186)
 - The Explorer adapts work from the Columbia QMSS × KPMG Practicum Business Use Cases & UI team. [Financial Explorer v4 source](https://github.com/rz2833/Data-Practicum-Business-and-UI/blob/accf330926d9db675c3fd00629c54fc09059521d/financial-explorer-source-v4.ipynb)
 
-This handoff contains runtime source and setup files. Obtain credentials, indexes, databases and the local embedding cache separately. No existing ledgers, evaluation archives or private traces are distributed. Offline verification used the existing pinned macOS dependencies in a clean ZIP extraction. Live retrieval, Full-mode service startup, a fresh dependency install and WSL are pending verification for this package.
+This handoff contains runtime source and setup files. Obtain credentials, indexes, databases and the local embedding cache separately. No existing ledgers, evaluation archives or private traces are distributed. Offline verification used the existing pinned macOS dependencies in a clean ZIP extraction. A fresh dependency install, live use of the standalone ZIP on another machine, and WSL remain pending. The same pinned Agent passed targeted live Full-mode acceptance in an isolated macOS runtime.
 
 ## Calculator safety gate
 

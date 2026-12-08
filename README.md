@@ -80,9 +80,15 @@ Full mode uses the pinned US model endpoint and `gpt-5-mini` for query understan
 
 ## Source pins and verification
 
-- Agent and live Explorer `bdc66f9b6fbb39190f7156b7dcda9a23e1e502ca`. The included API, Agent runtime, UI and budget meter come from this commit.
+- Agent and live Explorer `b279cc3cf924fa7373b8b2be9e16ca35c4177c23`. The included API, Agent runtime, UI and budget meter come from this commit.
 - RAG `68c891320b929a7ffd774dd645f1439cfacad71a`. [RAG source](https://github.com/Rachel-xs/KPMG_RAG/tree/68c891320b929a7ffd774dd645f1439cfacad71a)
 - GraphRAG `2393729c30056454d39bea7ebe4e07bfc43a7186`. [GraphRAG source](https://github.com/ZiyiClaudiaWang/KPMG-GraphRAG/tree/2393729c30056454d39bea7ebe4e07bfc43a7186)
 - The Explorer adapts work from the Columbia QMSS × KPMG Practicum Business Use Cases & UI team. [Financial Explorer v4 source](https://github.com/rz2833/Data-Practicum-Business-and-UI/blob/accf330926d9db675c3fd00629c54fc09059521d/financial-explorer-source-v4.ipynb)
 
 This handoff contains runtime source and setup files. Obtain credentials, indexes, databases and the local embedding cache separately. No existing ledgers, evaluation archives or private traces are distributed. Offline verification used the existing pinned macOS dependencies in a clean ZIP extraction. Live retrieval, Full-mode service startup, a fresh dependency install and WSL are pending verification for this package.
+
+## Calculator safety gate
+
+This conditional demo includes a safety fix that disables deterministic YoY growth calculations. Affected questions retain verified filing excerpts when available. The demo withholds a generated or calculated answer for those requests. The existing verified two-company difference is unchanged.
+
+The isolated live Full-mode gate passed 8/8 at Agent `9b2906785a6b7ba77b7b39a66de9e1ae8418e339`. Apple net sales and the live McKesson display passed. The six growth controls withheld the numerical answer, including one formerly supported YoY question. The final demo keeps Microsoft–Apple peer risk optional. These targeted safety controls do not establish improved overall accuracy.
